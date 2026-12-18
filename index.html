@@ -14,9 +14,10 @@ body{margin:0;background:#12181f}
 #pob-viewport button[aria-pressed=true]{color:var(--cyan);background:#193738;border-color:#477978}
 #pob-viewport [hidden]{display:none!important}
 #pob-viewport header{flex:none}
-#pob-viewport .toolbar{display:grid;grid-template-columns:1fr 1.8fr 1.08fr .93fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+#pob-viewport{--divider:3px solid #465360;--rail:276px}
+#pob-viewport .toolbar{display:grid;grid-template-columns:1fr 1.8fr 1.08fr .93fr;gap:3px;background:#465360;border-bottom:var(--divider)}
 #pob-viewport .group{display:grid;align-content:start;gap:4px;padding:5px 14px 7px;min-width:0;background:#141c25}
-#pob-viewport .group h2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font:600 13px/18px system-ui;color:#bdcbd9}
+#pob-viewport .group h2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font:650 15px/20px system-ui;color:#e0e7ee}
 #pob-viewport .group h2 small{font:400 11px system-ui;margin-left:auto;color:var(--dim)}
 #pob-viewport .group svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #pob-viewport .display h2,#pob-viewport .live{color:var(--cyan)}
@@ -35,7 +36,10 @@ body{margin:0;background:#12181f}
 #pob-viewport #pv-charts{color:var(--cyan);border-color:#407477;white-space:nowrap}
 #pob-viewport #pv-options:has(:disabled){opacity:.42}
 #pob-viewport #pv-options :disabled{cursor:default}
-#pob-viewport .readout{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:3px 12px;font-size:13px;background:#10161d;border-bottom:1px solid var(--line)}
+#pob-viewport .readout{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:3px 12px;font-size:13px;background:#10161d;border-bottom:var(--divider)}
+#pob-viewport #pv-area{font-size:15px}
+#pob-viewport #pv-source{font-size:12px;color:var(--dim)}
+#pob-viewport #pv-source.approx{color:var(--gold)}
 #pob-viewport .readout strong{font-weight:600}
 #pob-viewport .readout button{font-size:12px;min-height:26px;padding:3px 8px}
 #pob-viewport .readout .live{color:var(--cyan)}
@@ -53,16 +57,19 @@ body{margin:0;background:#12181f}
 #pv-details th{font-weight:500}
 #pv-details tr:last-child{background:#212e3b;font-weight:600}
 #pv-details p{margin:12px 0}
-#pob-viewport .tabs{display:flex;flex-wrap:wrap;padding:2px 8px;gap:2px;background:#19212b}
-#pob-viewport .tabs button{flex:auto;border-color:transparent;background:transparent;padding:4px 6px;min-height:30px;color:#c7d0db}
-#pob-viewport .tabs button[aria-pressed=true]{color:#fff;background:#344350;box-shadow:inset 0 -2px var(--cyan)}
-#pob-viewport .tabs button:hover{background:#2b3844}
+#pob-viewport .tabs{display:flex;flex-wrap:wrap;padding:5px 8px;gap:6px;background:#131a22}
+#pob-viewport .tabs button{flex:auto;border:1px solid #617287;background:linear-gradient(#334254,#24303e);box-shadow:inset 0 1px #ffffff14,0 2px 2px #080b1099;padding:5px 8px;min-height:32px;color:#f3f6fa;font-weight:600}
+#pob-viewport .tabs button:hover{background:#42556a;border-color:#9eb9cf}
+#pob-viewport .tabs button[aria-pressed=true]{color:#0e2529;background:var(--cyan);border-color:#abfffa;box-shadow:inset 0 -2px #45b5b6}
+#pob-viewport .tabs button:focus-visible{outline:2px solid white;outline-offset:2px}
+#pob-viewport .tabs button:active{transform:translateY(1px)}
 #pob-viewport .stage{position:relative;background-color:#0b0f14;background-image:radial-gradient(#27303a 0.85px,transparent 1px);background-size:14px 14px;flex:1;min-height:120px;min-width:0;display:grid;place-items:center;contain:size;overflow:hidden}
 #pob-viewport canvas{display:block;max-width:100%;cursor:crosshair;touch-action:pan-y}
 #pob-viewport.rail{flex-direction:row}
-#pob-viewport.rail header{width:244px;overflow-y:auto;border-right:1px solid var(--line)}
+#pob-viewport.rail header{width:var(--rail);overflow-y:auto;border-right:var(--divider);scrollbar-width:thin}
 #pob-viewport.rail .toolbar{grid-template-columns:100%}
-#pob-viewport.rail .group{padding:12px 10px;gap:8px}
+#pob-viewport.rail .group{padding:12px;gap:9px}
+#pob-viewport.rail .group h2,#pob-viewport.rail #pv-area{font-size:17px;line-height:22px}
 #pob-viewport.rail .fields{grid-template-columns:1.45fr 1fr}
 #pob-viewport.rail .layout .fields{grid-template-columns:1fr}
 #pob-viewport.rail .group svg{display:none}
@@ -71,8 +78,9 @@ body{margin:0;background:#12181f}
 #pob-viewport.rail .readout{padding:12px;display:grid;gap:7px}
 #pob-viewport.rail .readout button{padding-inline:2px}
 #pob-viewport.rail #pv-explain{margin:0;text-align:left}
-#pob-viewport.rail .tabs{display:grid;grid-template-columns:repeat(2,1fr);padding:6px 4px}
-#pob-viewport.rail .tabs button{padding-inline:2px}
+#pob-viewport.rail .tabs{display:grid;grid-template-columns:repeat(2,1fr);padding:12px;gap:8px}
+#pob-viewport.rail .tabs button{padding-inline:2px;min-height:35px}
+#pob-viewport.rail .tabs button:last-child{grid-column:1/-1}
 #pob-viewport dialog{background:#111820;color:var(--ink);width:min(1490px,96vw);max-width:100%;max-height:94dvh;padding:0;border:1px solid #3b4a59;border-radius:12px;overscroll-behavior:contain}
 #pob-viewport dialog::backdrop{background:#060a0ec9}
 #pob-viewport .survey-head{position:sticky;top:0;z-index:1;background:#19222c;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 20px;border-bottom:1px solid var(--line)}
@@ -92,6 +100,8 @@ body{margin:0;background:#12181f}
 #pob-viewport #pv-grid button:hover{color:white}
 #pob-viewport .survey-notes{padding:0 18px 16px;line-height:1.7}
 @media(max-width:1400px){
+ #pob-viewport:not(.rail) .group h2{font-size:14px}
+ #pob-viewport:not(.rail) .group svg{display:none}
  #pob-viewport .group{padding-inline:8px}
  #pob-viewport .fields{gap:4px}
  #pob-viewport .toolbar{grid-template-columns:1fr 1.8fr 1.05fr .93fr}
@@ -120,7 +130,8 @@ body{margin:0;background:#12181f}
 @media(max-height:850px){
  #pob-viewport.rail .group{padding:6px 8px;gap:4px}
  #pob-viewport.rail .readout{padding:7px 10px;gap:4px}
- #pob-viewport.rail .tabs button{min-height:27px}
+ #pob-viewport.rail .tabs{gap:5px;padding:7px}
+ #pob-viewport.rail .tabs button{min-height:29px;padding-block:3px}
 }
 @media(max-width:395px){#pv-grid section{grid-template-columns:1fr}#pv-grid .pie{width:110px;justify-self:center}}
 @media(pointer:coarse){#pob-viewport button,#pob-viewport select{min-height:44px}}
@@ -161,6 +172,7 @@ body{margin:0;background:#12181f}
 <button type="button" class="live" id="pv-current"><span class="key"></span>Your monitor <strong id="pv-tab"></strong></button>
 <button type="button" class="reference" id="pv-refline"><span class="key"></span>Simulated <strong id="pv-other"></strong></button>
 <span id="pv-delta" class="small" aria-live="polite"></span>
+<span id="pv-source" role="status"></span>
 <button id="pv-explain" type="button" aria-haspopup="dialog">How is this calculated?</button>
 </div>
 <nav class="tabs" aria-label="Build tab" id="pv-tabs"></nav>
@@ -174,7 +186,8 @@ body{margin:0;background:#12181f}
 <p id="pv-summary"></p>
 <p id="pv-info"></p>
 <p id="pv-guide">The solid teal outline marks your PoB window. The dashed orange outline marks the simulated window. Select either size above the tabs to see how the content fits.</p>
-<p class="small">Sizes are width × height. PoB divides the window dimensions by the UI scale and rounds down. The mock-up ignores the Windows taskbar and window borders. Tab contents are illustrative.</p>
+<p class="small">Sizes are width × height. PoB divides the window dimensions by the UI scale and rounds down. The preview excludes the Windows taskbar and window borders.</p>
+<p class="small">These are static screenshots of a level 98 Gas Arrow Infiltrator in PoB2 0.26.0. Exact captures use the original 312 px sidebar. For other sizes the explorer adapts a nearby screenshot. The outlines always use the selected dimensions.</p>
 </div>
 </dialog>
 <dialog id="pv-survey" aria-labelledby="pv-title">
@@ -212,7 +225,7 @@ for(const [w,h] of survey)if(w&&!sizes.some(([x,y])=>x===w&&y===h))sizes.push([w
 const scales=[100,110,125,150,175,200,225,250], names=['Import/Export','Tree','Skills','Items','Calcs','Configuration','Notes','Party','Compare'];
 const defaults={res:6,scale:125,res2:3,scale2:125,port:false,side:312,snap:'full',compare:true,simulated:false,tab:'Calcs',lens:false};
 let s={...defaults}, cv=el('canvas'),g=cv.getContext('2d'), scene=document.createElement('canvas'),c=scene.getContext('2d'),fit=1,ratio=1,pointer=null,W,H,T,B,S,P,A,D,info='';
-const dims=(a,b)=>a+' × '+b, cyan='#65e2df',gold='#ffc26a',white='#eeeeef',muted='#b1b5be',blue='#999cff',green='#75db9b',red='#fc8b86',tan='#ebcd98';
+const dims=(a,b)=>a+' × '+b, cyan='#65e2df',gold='#ffc26a',white='#eeeeef';
 for(const suffix of ['','2']){
  sizes.map(([w,h],i)=>({w,h,i})).sort((a,b)=>a.w-b.w||a.h-b.h).forEach(({w,h,i})=>el('res'+suffix).add(new Option(dims(w,h),i)));
  scales.forEach(v=>el('scale'+suffix).add(new Option(v+'%',v)));
@@ -285,209 +298,100 @@ function explain(current,sim){
 }
 function fill(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
 function rect(x,y,w,h,col,line=1){c.strokeStyle=col;c.lineWidth=line;c.strokeRect(x+line/2,y+line/2,w-line,h-line)}
-function text(str,x,y,col=white,size=16,align='left',bold=false,max=0){
- c.font=(bold?'600 ':'')+size+'px Arial, sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;
- if(max&&c.measureText(str).width>max){while(str.length&&c.measureText(str+'…').width>max)str=str.slice(0,-1);str+='…'}
- c.fillText(str,x,y);
-}
-function crop(x,y,w,h,fn){c.save();c.beginPath();c.rect(x,y,w,h);c.clip();fn();c.restore()}
-function button(x,y,w,str,col=white,active=false){
- fill(x,y,w,22,active?'#45546a':'#323339');rect(x,y,w,22,active?'#91c8dc':'#73747a');text(str,x+w/2,y+12,col,15,'center',false,w-8);
-}
-function edit(x,y,w,str,col=white,arrow=true){
- fill(x,y,w,22,'#0c0c0e');rect(x,y,w,22,'#65666a');text(str,x+6,y+12,col,15,'left',false,w-23);if(arrow)text('▾',x+w-11,y+11,muted,15,'center');
-}
-function heading(x,y,w,label,color=tan){
- fill(x,y,w,24,'#34343a');rect(x,y,w,24,'#56565e');text(label,x+8,y+13,color,16,'left',true,w-24);text('−',x+w-12,y+12,muted,16,'center');
-}
-function stats(x,y,w,title,rows,color=tan,step=21){
- heading(x,y,w,title,color);
- rows.forEach((str,i)=>{
- let [k,v]=str.split('|'),top=y+24+step*i;
- fill(x,top,w,step,i%2?'#17171b':'#202025');
- text(k,x+6,top+step/2+1,'#d4d4d8',15,'left',false,v?w-83:w-12);
- if(v)text(v,x+w-7,top+step/2+1,color,15,'right');
+// Native PoB2 renders. Each file uses a 312 px sidebar and a 32 px build bar.
+const frames=[
+ [1920,1080],[1536,864],[2048,1152],[2560,1440],[864,1536],[1280,1440],[960,1080],[1024,1152],
+ [768,864],[1280,720],[1152,1280],[1152,1024],[1366,768],[1600,900],[1920,1200],[2560,1600],
+ [1720,1440],[1376,1152],[960,540],[1920,540],[1536,432],[2560,720],[720,1280],[540,960],
+ [1152,648],[1706,960],[960,1706],[1080,960],[1440,1280],[1280,800],[1536,1728],[1600,1200],
+ [1200,675],[1024,576],[1024,1280],[1080,1920],[1440,2560],[1152,2048],[1920,2160],[3440,1440],
+ [3840,2160],[3072,1728],[2752,1152],[2560,1080],[1200,1920],[1536,2048],[1536,1920],[2160,3840],
+ [1728,3072],[1440,3440],[1152,2752],[1600,2560],[1280,2048],[5120,1440],[1448,864],[1832,1080],
+ [1960,1152],[2472,1440],[1192,720],[1192,1440],[872,1080],[776,1536],[680,864],[936,1152],
+ [1420,1080],[1500,900],[1040,1600],[640,720],[480,540],[576,1024],[1097,617],[1462,822],
+ [640,360]
+];
+const tabFile={'Import/Export':'import',Configuration:'config'};
+const images=new Map();
+let renderId=0;
+function loadFrame(path){
+ if(images.has(path))return images.get(path);
+ const img=new Image();
+ const ready=new Promise((resolve,reject)=>{
+  img.onload=()=>resolve(img);
+  img.onerror=()=>{images.delete(path);reject(new Error('Cannot load '+path))};
  });
- return 24+step*rows.length+8;
+ img.src=path;
+ images.set(path,ready);
+ if(images.size>4)images.delete(images.keys().next().value);
+ return ready;
 }
-function shell(){
- fill(0,0,A,D,'#101013');fill(0,0,W,28,'#242429');fill(0,28,W,4,'#56565e');
- crop(0,0,W,28,()=>{
- button(4,3,108,'« Back');button(118,3,68,'Save');text('Stormweaver / Spark',200,15,tan,16);
- if(W>740){edit(W/2-90,3,180,'Level 92   /   114 pts');edit(W/2+105,3,150,'Sorceress');edit(W/2+261,3,162,'Stormweaver',tan)}
- if(W>1150)button(W-112,3,106,'Options');
- });
- fill(0,32,S-4,D-32,'#1b1b20');fill(S-4,32,4,D-32,'#56565d');
- const l=(S-24)/2;
- ['Import/Export','Notes','Configuration','Party','Tree','Skills','Items','Calcs','Compare'].forEach((n,i)=>button(6+i%2*(l+4),38+Math.floor(i/2)*26,l,n,s.tab===n?cyan:white,s.tab===n));
- heading(6,175,S-16,'Main Skill');edit(7,204,S-18,'Spark',blue);edit(7,231,S-18,'Spark   (Level 20)',blue);
- let y=265;
- for(const [title,rows,col] of [
- ['Offence',['Average Hit|28,346','Cast Rate|5.42','Critical Hit Chance|48.5%','Critical Damage Bonus|+210%','Total DPS|153,635','Full DPS|307,270'],cyan],
- ['Attributes',['Strength|78','Dexterity|96','Intelligence|316','Spirit|120'],tan],
- ['Defence',['Life|1,438','Energy Shield|6,214','Mana|2,714','Mana Regen|186.2','Effective Hit Pool|24,531','Armour|312','Evasion Rating|860','Block Chance|25%','Movement Speed|+35%'],green],
- ['Resistances',['Fire Resistance|75%','Cold Resistance|75%','Lightning Resistance|75%','Chaos Resistance|36%'],tan],
- ['Maximum Hit Taken',['Physical|9,312','Fire|28,140','Cold|28,140','Lightning|28,140','Chaos|11,750'],blue]
- ])y+=stats(6,y,S-16,title,rows,col,22);
- if(H>275){fill(0,H-58,S-4,58,'#242429');button(6,H-51,l,'Check for Update');button(10+l,H-51,l,'Options');text('Path of Building  /  PoE 2',S/2,H-14,muted,14,'center')}
-}
-function calcs(){
- const cols=P?3:Math.max(3,Math.min(5,Math.floor(T/238)));
- const need=cols*238;
- info='The '+cols+' Calcs columns need '+need+' px in total ('+cols+' × 238 px). '+(T<need?'They extend '+(need-T)+' px beyond the window.':T===need?'They fit exactly.':'That leaves '+(T-need)+' px of unused width.');
- edit(4,4,230,'Search calculations…',muted,false);edit(242,4,230,'Spark',blue);button(480,4,110,'Buffed',white,true);button(594,4,116,'In Combat');
- const stacks=[
- [['Skill Hit Damage','Base Damage|384–1,152','Added Damage|110–425','Damage Effectiveness|100%','Increased|+358%','More|128%','Effective DPS Mod|1.48','Average Hit|28,346'],['Critical Strikes','Base Crit Chance|9%','Increased|+439%','Crit Chance|48.5%','Crit Damage Bonus|+210%','Crit Effect|2.02'],['Cast Speed','Base Cast Time|0.70s','Increased|+148%','More|53%','Cast Rate|5.42','Cast Time|0.18s'],['Skill Cost','Base Mana Cost|31','Cost Multiplier|182%','Mana Cost|56','Mana per second|303.5'],['Skill Duration','Base Duration|2.00s','Increased|+54%','Duration|3.08s']],
- [['Lightning Damage','Skill Base|384–1,152','Added Lightning|102–376','Increased|+358%','More|128%','Enemy Resistance|12%','Penetration|24%','Average|18,572'],['Cold Damage','Base Damage|0','Added Cold|8–49','Increased|+152%','More|48%','Average|181'],['Fire Damage','Base Damage|0','Added Fire|0','Average|0'],['Projectile','Projectile Count|12','Projectile Speed|+92%','Pierce Chance|100%','Chain Count|1'],['Shock','Chance to Shock|64%','Shock Magnitude|38%','Shock Duration|5.2s','Shock Effect|+90%']],
- [['Damage Summary','Hit DPS|153,635','DoT DPS|0','Combined DPS|153,635','Full DPS|307,270'],['Enemy Modifiers','Enemy Level|82','Lightning Res.|12%','Exposure|−20%','Shock|38%','Damage Taken|+48%'],['Ailment Threshold','Enemy Threshold|32,420','Stun Buildup|+22%','Freeze Buildup|+18%','Electrocution|0%'],['Charges','Power Charges|3','Frenzy Charges|0','Endurance Charges|0'],['Other Effects','Arcane Surge|20%','Onslaught|0%','Tailwind|0%','Haste|0%']],
- [['Life','Base Life|1,108','Increased|+30%','Total Life|1,438','Reserved|0','Unreserved|1,438','Regeneration|32.4'],['Mana','Base Mana|1,428','Increased|+90%','Total Mana|2,714','Mana Regen|186.2','Recovery Rate|+18%'],['Energy Shield','Base ES|1,736','Increased|+258%','Total ES|6,214','Recharge Rate|1,554','Recharge Delay|2.0s'],['Attributes','Strength|78','Dexterity|96','Intelligence|316','Spirit|120'],['Movement Speed','Base Speed|100%','Increased|35%','Total|135%']],
- [['Damage Taken','Effective Hit Pool|24,531','Physical Max Hit|9,312','Fire Max Hit|28,140','Cold Max Hit|28,140','Lightning Max Hit|28,140','Chaos Max Hit|11,750'],['Resistances','Fire|75%','Cold|75%','Lightning|75%','Chaos|36%'],['Armour','Base Armour|240','Total Armour|312','Damage Reduction|4%'],['Evasion','Base Evasion|520','Total Evasion|860','Evade Chance|12%'],['Block','Block Chance|25%','Max Block|75%','Recovery|+40%'],['Avoidance','Stun Threshold|1,438','Freeze Threshold|1,438','Avoid Shock|20%']]
- ];
- let ends=[34,34,34,34,34];
- stacks.forEach((list,i)=>{
- if(i===3&&cols===3&&!P)return;
- if(i===cols)ends.fill(Math.max(...ends),0,3);
- for(const [name,...rows] of list){
- let col=i<cols?i:ends.slice(0,3).indexOf(Math.min(...ends.slice(0,3)));
- ends[col]+=stats(4+238*col,ends[col],230,name,rows,[cyan,blue,tan,green,red][i],23);
+function columns(t){return Math.max(1,Math.floor((t-10)/370))}
+function calcsColumns(t,portrait){return portrait?3:Math.max(3,Math.min(5,Math.floor(t/238)))}
+function frameForTab(){
+ // Prefer the same arrangement, then the closest available width and height.
+ let best,score=Infinity;
+ for(const frame of frames){
+  const [w,h]=frame,t=w-312,portrait=h>w;
+  if(w===W&&h===H&&S===312)return frame;
+  let cost=Math.abs(t-T)+Math.abs(h-H)*0.6;
+  if(t<T)cost+=(T-t)*0.6;
+  if(h<H)cost+=(H-h)*1.5;
+  if(portrait!==P)cost+=s.tab==='Skills'||s.tab==='Items'?3000:300;
+  if(s.tab==='Configuration')cost+=Math.abs(columns(t)-columns(T))*1300;
+  if(s.tab==='Calcs')cost+=Math.abs(calcsColumns(t,portrait)-calcsColumns(T,P))*1300;
+  if(s.tab==='Items'&&(h<1012)!==(H<1012))cost+=700;
+  if(s.tab==='Party'&&(t>1350)!==(T>1350))cost+=700;
+  if(cost<score){score=cost;best=frame}
  }
- });
+ return best;
 }
-function form(x,y,w,name,rows){
- heading(x,y,w,name);
- rows.forEach((r,i)=>{
- const [label,val]=r.split('|'),top=y+25+i*29;
- fill(x,top,w,29,i%2?'#17171c':'#1e1e23');
- if(val&&val!=='yes'){text(label,x+8,top+15,white,15,'left',false,w-135);edit(x+w-122,top+3,116,val,tan)}
- else{rect(x+9,top+7,15,15,'#a0a0a6');if(val)text('✓',x+16,top+15,green,17,'center');text(label,x+32,top+15,white,15,'left',false,w-38)}
- });
- return 34+29*rows.length;
-}
-function config(){
- const n=Math.max(1,Math.floor((T-10)/370)),ends=Array(n).fill(42);
- info=n+' configuration column'+(n===1?'':'s')+'   /   370 px each   /   next at '+(10+(n+1)*370)+' px';
- edit(10,8,220,'Search configuration…',muted,false);button(238,8,132,'Reset');
- for(const [title,...rows] of [
- ['General','Character level|92','Enemy level|82','Game difficulty|Endgame','Resistance penalty|Default','Bandit reward|None','Use default enemy stats|yes'],
- ['When in Combat','Are you on Full Life?|yes','Are you on Low Life?','Are you on Full Energy Shield?|yes','Do you have Arcane Surge?|yes','Do you have Onslaught?','Have you Crit Recently?|yes','Have you Killed Recently?','Have you been Hit Recently?','Are you stationary?','Are you moving?'],
- ['Effective DPS','Is the enemy a Boss?|Pinnacle','Is the enemy Shocked?|yes','Effect of Shock|38%','Is the enemy Chilled?','Is the enemy Frozen?','Is the enemy Ignited?','Is the enemy on Low Life?','Is the enemy Blinded?','Enemy is at close range'],
- ['Enemy Stats','Enemy Armour|Default','Enemy Evasion|Default','Enemy Fire Resistance|50%','Enemy Cold Resistance|50%','Enemy Lightning Resistance|50%','Enemy Chaos Resistance|30%','Enemy Power|20'],
- ['Charges','Use Power Charges|yes','Power Charges|3','Use Frenzy Charges','Use Endurance Charges'],
- ['Skill Options','Spark projectiles hitting|2','Skill duration|Default','Projectile travel distance|30','Stages|Maximum','Include in Full DPS|yes'],
- ['Map Modifiers','Reduced recovery rate','Less effect of curses','Monsters have increased life','Players have less armour','Extra damage as fire','Elemental weakness'],
- ['Enemy Damage','Enemy skill|Default','Damage type|Physical','Damage roll|Average','Critical strike chance|5%','Physical damage|2,800','Fire damage|0','Cold damage|0','Lightning damage|0'],
- ['Debuffs on You','Are you Shocked?','Are you Chilled?','Are you Cursed?','Are you Bleeding?','Are you Poisoned?'],
- ['Conditions','Nearby enemies|1','Time spent stationary|0','Have you Cast a Spell Recently?|yes','Are you affected by a Guard skill?','Are you in your own Presence?']
- ]){const i=ends.indexOf(Math.min(...ends));ends[i]+=form(10+i*370,ends[i],360,title,rows)}
- const i=ends.indexOf(Math.min(...ends));heading(10+i*370,ends[i],360,'Custom Modifiers');rect(10+i*370,ends[i]+25,360,180,'#64646d');
-}
-function list(x,y,w,name,rows,selected=0,step=30){
- heading(x,y,w,name);
- rows.forEach((r,i)=>{
- const [str,detail]=r.split('|'),t=y+24+i*step;
- fill(x,t,w,step,i===selected?'#334451':i%2?'#17171a':'#202024');
- text(str,x+10,t+step/2+1,i===selected?cyan:white,16,'left',false,detail?w-114:w-18);
- if(detail)text(detail,x+w-9,t+step/2+1,muted,14,'right');
- });return y+24+rows.length*step;
-}
-function skills(){
- info=P?'Skill details below options':'Skill details beside skill groups';
- edit(10,10,264,'Skill Set 1');button(282,10,112,'Manage…');
- const bottom=list(10,44,384,'Skill Groups',['Spark|6 gems','Archmage|3 gems','Orb of Storms|4 gems','Conductivity|3 gems','Mana Tempest|3 gems','Blink|2 gems','Grim Feast|2 gems','Sigil of Power|1 gem','Elemental Storm|3 gems'],0,32);
- button(10,bottom+8,110,'New');button(128,bottom+8,116,'Delete');button(252,bottom+8,142,'Copy');
- const end=bottom+45+form(10,bottom+45,384,'Gem Options',['Default gem level|20','Default quality|20%','Show support gems|All','Sort gems by DPS|yes','Show enabled skills only']);
- const x=P?10:414,y=P?end+16:44;
- heading(x,y,610,'Socket Group    /    Spark');text('Label',x+8,y+46);edit(x+60,y+34,283,'Spark',white,false);button(x+354,y+34,105,'✓ Enabled',green);button(x+469,y+34,141,'✓ Full DPS',green);
- ['Gem name','Level','Quality','Enabled'].forEach((k,i)=>text(k,x+[8,340,417,512][i],y+83,tan));
- ['Spark','Arcane Tempo','Considered Casting','Pierce','Lightning Mastery','Acceleration'].forEach((k,i)=>{
- const t=y+100+i*38;fill(x,t,610,36,i%2?'#1c1c20':'#23232a');fill(x+6,t+8,5,20,i===3||i===5?green:blue);
- edit(x+17,t+7,306,k,i===3||i===5?green:blue);edit(x+332,t+7,68,i?'1':'20');edit(x+412,t+7,76,i?'0%':'20%');text('✓',x+541,t+19,green,19,'center');button(x+577,t+7,26,'×');
- });button(x,y+337,140,'Add Gem');stats(x,y+381,400,'Skill Summary',['Average Hit|28,346','Cast Rate|5.42','Full DPS|307,270'],cyan);
-}
-function items(){
- const short=B<980;
- info=(P?'Items below equipment':'Items beside equipment')+'   /   '+(short?'Database selector':'Expanded databases');
- edit(10,10,250,'Item Set 1');button(266,10,114,'Manage…');
- const gear=['Weapon 1|Tempest Weaver, Wand','Weapon 2|Spirit Ward, Focus','Helmet|Mind Crest, Tiara','Body Armour|Vaal Mantle, Robe','Gloves|Frost Grip, Wraps','Boots|Dusk Trail, Slippers','Amulet|Storm Heart, Amulet','Ring 1|Havoc Circle, Ring','Ring 2|Dream Loop, Ring','Belt|Rift Cord, Belt','Life Flask|Ultimate Life Flask','Mana Flask|Ultimate Mana Flask','Charm 1|Thawing Charm','Charm 2|Grounding Charm','Charm 3|Antidote Charm','Jewel 1|Sapphire','Jewel 2|Emerald','Jewel 3|Ruby'];
- gear.forEach((a,i)=>{const [slot,name]=a.split('|'),y=48+i*32;text(slot,111,y+11,white,15,'right');edit(120,y,260,name,i<10?'#f2e27d':blue)});
- const x=P?20:420,y=P?661:50,z=P?400:800;
- const end=list(x,y,360,'All Items',gear.slice(0,9).map(a=>a.split('|')[1]),0,26);
- button(x,end+6,103,'New item');button(x+110,end+6,116,'Edit');button(x+233,end+6,127,'Delete');
- let top=end+48;
- if(short){text('Import from',x,top+12);button(x+96,top,110,'Uniques',white,true);button(x+212,top,148,'Rare Templates');top+=34}
- list(x,top,360,'Unique Items',['Atziri’s Disdain','Crown of the Pale King','Ghostwrithe','The Everlasting Gaze','The Three Dragons','Widowhail'],1);
- if(!short)list(x,top+216,360,'Rare Templates',['Caster Wand','Energy Shield Focus','Two-Stone Ring','Solar Amulet','Sapphire Jewel'],0);
- button(z,10,120,'Craft item…');button(z+128,10,154,'Create custom…');button(z+290,10,114,'Trade…');
- fill(z,46,405,364,'#101018');rect(z,46,405,364,'#9a9252');
- ['Tempest Weaver','Attuned Wand','Requires Level 78, 178 Int','Grants Skill: Level 18 Mana Drain','112% increased Spell Damage','+4 to Level of all Lightning Spell Skills','Adds 12 to 68 Lightning Damage to Spells','23% increased Cast Speed','46% increased Critical Hit Chance for Spells','+92 to maximum Mana'].forEach((r,i)=>text(r,z+202,73+i*30,i<2?'#f8e47d':i<4?white:blue,i<2?19:16,'center'));
- button(z,426,124,'Add to build');button(z+132,426,130,'Edit…');button(z+270,426,135,'Equip');
-}
-function tree(){
- const lines=T<670?3:T<1250?2:1;
- info='Passive tree   /   '+lines+' toolbar row'+(lines>1?'s':'')+' (approx.)   /   '+(T<900?'wrapped':'single-row')+' conversion controls';
- const cx=T/2,cy=B/2-12;
- const path=(x,y,a,b,on)=>{c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=on?'#d3ba77':'#454349';c.lineWidth=on?4:2;c.stroke()};
- const node=(x,y,r,on,hue)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=on?'#897144':'#131923';c.fill();c.strokeStyle=on?'#ffe196':hue;c.lineWidth=r>10?3:2;c.stroke();c.beginPath();c.arc(x,y,r*.44,0,Math.PI*2);c.fillStyle=on?'#ffde97':hue;c.fill()};
- fill(0,0,Math.max(T,A-S),D-32,'#101319');
- for(let j=-10;j<11;j++)for(let i=-14;i<15;i++){
- const x=cx+212*i+106*(j%2),y=cy+181*j;
- if(x< -170||x>A-S+160||y< -160||y>D+160)continue;
- const on=(j===0&&i>=-1&&i<2)||(j===-1&&i===1);
- const h=['#637c98','#866353','#587d75'][Math.abs(i+3*j)%3];
- for(let k=0;k<3;k++){
- const a=k*Math.PI/3;path(x,y,x+210*Math.cos(a),y+210*Math.sin(a),j===0&&k===0&&(i===0||i===-1));
+function paintFrame(img){
+ const w=img.naturalWidth,h=img.naturalHeight;
+ if(w===W&&h===H&&S===312){c.drawImage(img,0,0);return}
+ // Keep glyphs at their original logical size. Anchor the footer and scrollbar
+ // to the window edges and allow added sidebar width ahead of its divider.
+ const blit=(x,y,width,height,toX=x,toY=y)=>{
+  if(width>0&&height>0)c.drawImage(img,x,y,width,height,toX,toY,width,height);
+ };
+ c.save();c.beginPath();c.rect(0,0,W,H);c.clip();
+ fill(0,0,W,H,'#090c10');fill(0,0,W,32,'#333');fill(0,28,W,4,'#ddd');
+ const mid=Math.floor(W/2),src=Math.floor(w/2);
+ blit(0,0,Math.min(mid,src),32);
+ blit(src,0,w-src,32,mid,0);
+ fill(0,32,S,B,'#1a1a1a');
+ blit(0,32,308,Math.min(B,h-32)-58);
+ blit(0,h-58,308,58,0,H-58);
+ fill(S-4,32,4,B,'#dadada');
+ if(T>0){
+  if(s.tab==='Tree'){
+   const controls=Math.min(72,B);
+   const zoom=Math.min(T/(w-312),(B-controls)/(h-32-controls));
+   const tw=(w-312)*zoom,th=(h-32-controls)*zoom;
+   c.drawImage(img,312,32,w-312,h-32-controls,S+(T-tw)/2,32+(B-controls-th)/2,tw,th);
+   blit(312,h-controls,Math.min(w-312,T),controls,S,H-controls);
+  }else{
+   const gutter=['Calcs','Configuration','Skills','Items'].includes(s.tab)?18:0;
+   blit(312,32,Math.min(T,w-312)-gutter,Math.min(B,h-32),S,32);
+   if(gutter&&T>=gutter)blit(w-gutter,32,gutter,Math.min(B,h-32),W-gutter,32);
+  }
  }
- c.beginPath();c.arc(x,y,65,0,Math.PI*2);c.strokeStyle='#484949';c.lineWidth=2;c.stroke();
- for(let k=0;k<12;k++){const a=k*Math.PI/6;node(x+65*Math.cos(a),y+65*Math.sin(a),k%4?6:12,on&&k<6,h)}
- node(x,y,17,on,h);
- }
- fill(cx-57,cy+26,114,24,'#211e19');text('Sorceress',cx,cy+38,tan,16,'center');
- const y=B-lines*27-6;fill(0,y-4,T,B-y+4,'#1c1c21');edit(8,y,216,'Default Tree');button(230,y,98,'Compare');button(334,y,78,'Reset');edit(418,y,145,'Tree version');
- const q=lines>1?8:572,r=lines>1?y+27:y;edit(q,r,P?200:300,'Search…',muted,false);button(lines===3?8:q+(P?210:310),lines===3?r+27:r,126,'Heat Map');button(lines===3?142:q+(P?344:444),lines===3?r+27:r,151,'Power Report');
+ c.restore();
 }
-function other(){
- if(s.tab==='Import/Export'){
- info='Character import   /   660 px including left margin   /   '+(T<660?(660-T)+' px short':'fits');
- for(const [y,h,str] of [[18,200,'Character Import'],[236,165,'Build Sharing'],[419,200,'Build Import'],[637,208,'Path of Exile 2 Build Planner']]){rect(10,y,650,h,'#68686d');heading(10,y,650,str)}
- text('Import a character from your Path of Exile account',26,70);button(26,94,150,'Log in');edit(186,94,204,'Select league');edit(400,94,230,'Select character');
- text('Import',26,151);button(92,139,202,'Passive Tree and Jewels');button(302,139,164,'Items and Skills');
- text('Generate a code to share this build',26,285);button(26,309,120,'Generate');edit(155,309,250,'',white,false);button(414,309,85,'Copy');button(507,309,120,'Share');
- text('Paste a build code or URL',26,466);edit(26,491,328,'Build code…',muted,false);edit(26,526,200,'Import to a new build');button(236,526,160,'Import');
- text('Export this character to the in-game planner',26,686);edit(26,710,200,'Build name',muted,false);edit(236,710,200,'Author',muted,false);button(26,751,140,'Export');
- }else if(s.tab==='Notes'){
- info='Notes editor   /   '+dims(Math.max(0,T-16),Math.max(0,B-128))+' px';
- button(8,10,128,'New note');button(144,10,118,'Delete');edit(8,44,260,'Leveling notes');
- const w=Math.max(1,T-16),h=Math.max(1,B-128);fill(8,80,w,h,'#101012');rect(8,80,w,h,'#606066');
- crop(8,80,w,h,()=>{let y=106;for(const r of ['SPARK   /   STORMWEAVER','','01   Campaign','Use Spark with Arcane Tempo and Pierce. Keep a second wand in the swap set for testing.','','02   First maps','Cap elemental resistances before replacing the body armour. Look for energy shield, mana and cast speed.','','03   Boss setup','Apply Conductivity, place Orb of Storms and cast Spark from inside Mana Tempest.','','Upgrades','[ ]  Lightning spell levels on wand','[ ]  Better energy shield on focus','[ ]  Check jewel sockets']){
- let line='';c.font='17px Arial';for(const word of r.split(' ')){if(c.measureText(line+word).width>w-30&&line){text(line,20,y,white,17);line='';y+=24}line+=word+' '}text(line,20,y,r.length<25?tan:white,17);y+=24;
- }});
- }else if(s.tab==='Party'){
- const wide=T>1350;
- info=(wide?'Single-row':'Wrapped')+' party controls   /   wide above 1350 px';
- edit(10,10,320,'Party member 1');button(338,10,128,'Manage…');heading(10,49,660,'Import party member');edit(10,84,440,'Paste party code',muted,false);button(458,84,140,'Import');
- const w=T>880?328:Math.max(100,T/2-100);
- for(let i=0;i<2;i++){const x=10+i*(w+20);heading(x,132,w,i?'Curses':'Auras');button(x+(wide?130:0),wide?133:161,110,'Add effect');
- form(x,wide?170:195,w,i?'Enemy effects':'Allied effects',i?['Conductivity|yes','Elemental Weakness','Enfeeble','Temporal Chains','Vulnerability']:['Presence|yes','Haste','Clarity|yes','Vitality','Precision','Discipline|yes']);}
- list(10,460,500,'Party Members',['Stormweaver|Player','Invoker|Member 1','Infernalist|Member 2']);
- }else{
- info='Compare   /   two equal panes   /   '+Math.max(0,Math.floor((T-20)/2))+' px each';
- ['Summary','Tree','Skills','Items','Configuration','Calcs'].forEach((k,i)=>button(8+i*130,6,124,k,white,!i));
- const w=Math.floor((T-20)/2);
- for(let i=0;i<2;i++){
- const x=6+i*(w+8);if(w<10)break;
- crop(x,38,w,B-38,()=>{edit(x,44,w,i?'Spark   /   New wand':'Spark   /   Current build',i?green:cyan);button(x,80,130,'Load build…');button(x+138,80,130,'Choose set');let y=132;
- for(const [title,...rows] of [['Damage','Average Hit|28,346|31,923','Cast Rate|5.42|5.70','Critical Hit Chance|48.5%|50.1%','Full DPS|307,270|363,922'],['Survivability','Life|1,438|1,438','Energy Shield|6,214|6,092','Effective Hit Pool|24,531|24,010','Mana|2,714|2,908'],['Resistances','Fire|75%|75%','Cold|75%|75%','Lightning|75%|75%','Chaos|36%|36%']])y+=stats(x,y,w,title,rows.map(r=>r.split('|')[0]+'|'+r.split('|')[1+i]),i?green:cyan,30);
- });
+function describeFrame(w,h,exact){
+ let details=exact?'This screenshot matches the selected logical window size.':
+  'This preview uses a '+dims(w,h)+' screenshot. The selected window edges are exact, but the content and scrollbars may differ in PoB.';
+ if(T===0)return 'The sidebar takes up the entire window.';
+ if(s.tab==='Configuration')details+=' The selected width allows '+Math.max(0,Math.floor((T-10)/370))+' full columns of 370 px with a 10 px margin.';
+ if(s.tab==='Calcs'){
+  const cols=calcsColumns(T,P),need=cols*238;
+  details+=' The '+cols+' Calcs columns need '+need+' px in total. '+(T<need?'They extend '+(need-T)+' px beyond the window.':T===need?'They fit exactly.':'That leaves '+(T-need)+' px of unused width.');
  }
- }
+ return details;
 }
-function draw(current,sim){
- shell();
- if(T>0&&B>0)crop(S,32,A-S,D-32,()=>{
- c.translate(S,32);
- ({Calcs:calcs,Configuration:config,Tree:tree,Skills:skills,Items:items}[s.tab]||other)();
- });
- else info='Sidebar takes the entire window';
+function draw(current,sim,img){
+ fill(0,0,A,D,'#090c10');
+ paintFrame(img);
  fill(W,0,A-W,D,'#06090dde');fill(0,H,W,D-H,'#06090dde');
  const lw=2/fit;
  rect(0,0,current.width,current.height,cyan,lw);
@@ -511,7 +415,8 @@ function present(){
  g.restore();g.strokeStyle=white;g.lineWidth=2;g.beginPath();g.arc(mx,my,r,0,Math.PI*2);g.stroke();
  }
 }
-function render(){
+async function render(){
+ const id=++renderId;
  for(const k of ['res','res2','scale','scale2','snap','side'])el(k).value=String(s[k]);
  for(const k of ['compare','lens'])el(k).checked=s[k];
  el('port').setAttribute('aria-pressed',s.port);el('land').setAttribute('aria-pressed',!s.port);
@@ -528,13 +433,22 @@ function render(){
  el('tab').textContent=current.area+' px';
  el('other').textContent=sim.area+' px';
  explain(current,sim);
+ const [w,h]=frameForTab(),exact=w===W&&h===H&&S===312;
+ const file=tabFile[s.tab]||s.tab.toLowerCase();
+ const path='pob-viewport-shots/'+w+'x'+h+'-'+file+'.webp';
+ el('source').textContent=exact?'PoB2 screenshot':'Adapted screenshot';
+ el('source').classList.toggle('approx',!exact);
+ info=describeFrame(w,h,exact);
+ el('info').textContent=info;
+ cv.setAttribute('aria-label',s.tab+' preview. Window '+dims(W,H)+', tab '+dims(T,B)+'. '+info);
  const stage=el('stage');
  // Keep tall previews at full height by placing the controls in the spare side margin.
  const railFits=root.clientWidth>=760&&root.clientHeight>=520;
  const header=root.querySelector('header'),scrollTop=header.scrollTop;
  root.classList.remove('rail');
  const horizontalFit=Math.min(stage.clientWidth/A,stage.clientHeight/D);
- if(railFits&&Math.min((root.clientWidth-244)/A,root.clientHeight/D)>horizontalFit){
+ const railWidth=parseFloat(getComputedStyle(root).getPropertyValue('--rail'));
+ if(railFits&&Math.min((root.clientWidth-railWidth)/A,root.clientHeight/D)>horizontalFit){
   root.classList.add('rail');
   header.scrollTop=scrollTop;
  }
@@ -542,14 +456,25 @@ function render(){
  if(fit<=0)return;
  const pixelBudget=Math.sqrt(12000000/(A*D));
  ratio=Math.min(3,Math.max(2,window.devicePixelRatio||1),pixelBudget/fit);
- const supersample=Math.min(pixelBudget,Math.max(fit*ratio,Math.min(1.25,4096/Math.max(A,D))));
+ const supersample=Math.min(pixelBudget,1);
  cv.width=Math.round(A*fit*ratio);cv.height=Math.round(D*fit*ratio);
  cv.style.width=A*fit+'px';cv.style.height=D*fit+'px';
  scene.width=Math.round(A*supersample);scene.height=Math.round(D*supersample);
  c.setTransform(scene.width/A,0,0,scene.height/D,0,0);
- draw(current,sim);pointer=null;present();
- el('info').textContent='PoB uses its '+(P?'portrait':'landscape')+' layout because the window is '+(P?'taller than it is wide.':W===H?'square.':'wider than it is tall.')+' '+info;
- cv.setAttribute('aria-label',s.tab+' preview. Window '+dims(W,H)+', tab '+dims(T,B)+'. '+info);
+ pointer=null;
+ cv.setAttribute('aria-busy','true');
+ try{
+  const img=await loadFrame(path);
+  if(id!==renderId)return;
+  draw(current,sim,img);
+  g.imageSmoothingQuality='high';
+  present();
+ }catch(error){
+  if(id===renderId)el('source').textContent='Screenshot unavailable. Reload to retry.';
+  console.error(error);
+ }finally{
+  if(id===renderId)cv.setAttribute('aria-busy','false');
+ }
 }
 function inspect(e){
  const box=cv.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
